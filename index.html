@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelancer Contract Generator — FreelanceKit</title>
+<meta name="description" content="Free freelancer contract generator. Fill in a 4-step form and get a ready-to-sign professional service agreement instantly. No signup required.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --border: #e0d9d0;
+    --accent: #1a1a2e;
+    --accent2: #c9a84c;
+    --text: #1a1a1a;
+    --muted: #8a8070;
+    --light: #f0ece4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    animation: fadeIn 0.7s ease both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  header {
+    text-align: center;
+    padding: 3rem 0 2.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2.5rem;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+
+  h1 em { color: var(--accent2); font-style: italic; }
+
+  .subtitle {
+    margin-top: 0.8rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+  }
+
+  .steps {
+    display: flex;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .step {
+    flex: 1;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-right: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .step:last-child { border-right: none; }
+  .step.active { background: var(--accent); color: white; }
+  .step.done { color: var(--accent2); }
+  .step .num { display: block; font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.2rem; color: inherit; }
+
+  .section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2rem;
+    margin-bottom: 1rem;
+    display: none;
+    animation: fadeIn 0.4s ease both;
+  }
+
+  .section.active { display: block; }
+
+  .section-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--accent); margin-bottom: 0.3rem; }
+  .section-sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 1.8rem; letter-spacing: 0.02em; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .field { margin-bottom: 1.2rem; }
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.7rem 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input:focus, select:focus, textarea:focus { border-color: var(--accent2); }
+  textarea { resize: vertical; min-height: 80px; }
+  select { cursor: pointer; }
+
+  .type-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .type-btn {
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    background: var(--bg);
+    color: var(--muted);
+    border: none;
+    font-family: 'Jost', sans-serif;
+    transition: all 0.2s;
+    border-right: 1px solid var(--border);
+  }
+
+  .type-btn:last-child { border-right: none; }
+  .type-btn.active { background: var(--accent); color: white; }
+
+  .nav-row { display: flex; gap: 1rem; margin-top: 1.5rem; }
+
+  .btn-back {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+
+  .btn-next {
+    flex: 1;
+    background: var(--accent);
+    border: none;
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-next:hover { background: #2d2d4e; }
+
+  .btn-generate {
+    width: 100%;
+    background: var(--accent2);
+    border: none;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 1.1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-generate:hover { background: #b8963e; transform: translateY(-1px); }
+
+  .contract-output { display: none; animation: fadeIn 0.5s ease both; }
+  .contract-output.visible { display: block; }
+
+  .contract-actions { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+
+  .btn-print {
+    flex: 1;
+    background: var(--accent);
+    color: white;
+    border: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-print:hover { background: #2d2d4e; }
+
+  .btn-new {
+    flex: 0 0 auto;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.8rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-new:hover { border-color: var(--accent); color: var(--accent); }
+
+  .contract-doc {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 3rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #111;
+  }
+
+  .contract-doc h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+    color: var(--accent);
+  }
+
+  .contract-doc .contract-sub {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--accent2);
+  }
+
+  .contract-doc h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--accent);
+    margin: 1.8rem 0 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .contract-doc p { margin-bottom: 0.8rem; }
+
+  .sig-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .sig-block { border-top: 1px solid #111; padding-top: 0.5rem; }
+  .sig-block .sig-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .sig-block .sig-name { font-weight: 600; margin-top: 0.3rem; }
+
+  .ad-slot {
+    border: 1px dashed var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2rem;
+  }
+
+  .calc-link {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .calc-link a { color: var(--accent2); text-decoration: none; }
+  .calc-link a:hover { text-decoration: underline; }
+
+  footer {
+    text-align: center;
+    margin-top: 3rem;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  @media (max-width: 560px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .contract-doc { padding: 1.5rem; }
+    .sig-row { grid-template-columns: 1fr; gap: 2rem; }
+    .steps { flex-direction: column; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .steps, header, .section, .contract-actions, .ad-slot, footer, .calc-link { display: none !important; }
+    .contract-output { display: block !important; }
+    .contract-doc { border: none; padding: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="badge">✦ free tool · FreelanceKit</div>
+    <h1>Freelancer<br><em>Contract Generator</em></h1>
+    <p class="subtitle">Fill in 4 steps · Get a ready-to-sign service agreement · No signup</p>
+  </header>
+
+  <div class="steps">
+    <div class="step active" id="step-1"><span class="num">1</span>Parties</div>
+    <div class="step" id="step-2"><span class="num">2</span>Project</div>
+    <div class="step" id="step-3"><span class="num">3</span>Payment</div>
+    <div class="step" id="step-4"><span class="num">4</span>Generate</div>
+  </div>
+
+  <!-- STEP 1: Parties -->
+  <div class="section active" id="sec-1">
+    <div class="section-title">Party Information</div>
+    <div class="section-sub">Your details and your client's details</div>
+
+    <div class="field">
+      <label>Service Type</label>
+      <div class="type-toggle">
+        <button class="type-btn active" onclick="setType('it', this)">IT / Web / Design</button>
+        <button class="type-btn" onclick="setType('general', this)">General Services</button>
+      </div>
+      <input type="hidden" id="tip-serviciu" value="it">
+    </div>
+
+    <p style="font-size:0.72rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.05em;">— SERVICE PROVIDER —</p>
+    <div class="grid-2">
+      <div class="field"><label>Full Name</label><input type="text" id="f-nume" placeholder="Jane Smith"></div>
+      <div class="field"><label>Tax ID / Company No.</label><input type="text" id="f-cui" placeholder="123-45-6789"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Address</label><input type="text" id="f-adresa" placeholder="123 Main St, New York, NY"></div>
+      <div class="field"><label>Email</label><input type="email" id="f-email" placeholder="jane@email.com"></div>
+    </div>
+
+    <p style="font-size:0.72rem;color:var(--muted);margin:1.2rem 0 1rem;letter-spacing:0.05em;">— CLIENT —</p>
+    <div class="grid-2">
+      <div class="field"><label>Name / Company</label><input type="text" id="c-nume" placeholder="Acme Corp"></div>
+      <div class="field"><label>Tax ID / Company No.</label><input type="text" id="c-cui" placeholder="98-7654321"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field"><label>Address</label><input type="text" id="c-adresa" placeholder="456 Business Ave, Chicago, IL"></div>
+      <div class="field"><label>Legal Representative</label><input type="text" id="c-rep" placeholder="John Doe"></div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn-next" onclick="goTo(2)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: Project -->
+  <div class="section" id="sec-2">
+    <div class="section-title">Project Details</div>
+    <div class="section-sub">What services will you deliver</div>
+
+    <div class="field"><label>Project Title</label><input type="text" id="p-titlu" placeholder="Website Development / Logo Design / Consulting..."></div>
+    <div class="field"><label>Scope of Work</label><textarea id="p-desc" placeholder="Briefly describe the services to be performed..."></textarea></div>
+    <div class="grid-2">
+      <div class="field"><label>Start Date</label><input type="date" id="p-start"></div>
+      <div class="field"><label>Delivery Date</label><input type="date" id="p-end"></div>
+    </div>
+    <div class="field"><label>Revisions Included</label><input type="number" id="p-revizuiri" placeholder="2" min="0"></div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(1)">← Back</button>
+      <button class="btn-next" onclick="goTo(3)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: Payment -->
+  <div class="section" id="sec-3">
+    <div class="section-title">Payment Terms</div>
+    <div class="section-sub">Contract value and payment schedule</div>
+
+    <div class="grid-2">
+      <div class="field"><label>Total Value</label><input type="number" id="pl-valoare" placeholder="2500" min="0"></div>
+      <div class="field">
+        <label>Currency</label>
+        <select id="pl-moneda">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="CAD">CAD</option>
+          <option value="AUD">AUD</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label>Payment Schedule</label>
+        <select id="pl-mod">
+          <option value="full-signing">Full payment at signing</option>
+          <option value="deposit50">50% deposit + 50% on delivery</option>
+          <option value="deposit30">30% deposit + 70% on delivery</option>
+          <option value="delivery">Full payment on delivery</option>
+          <option value="monthly">Monthly payments</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>VAT / Sales Tax</label>
+        <select id="pl-tva">
+          <option value="no">Not applicable</option>
+          <option value="yes">Included (20%)</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Provider Bank / Payment Details</label><input type="text" id="pl-iban" placeholder="Bank account, PayPal, Wise, etc."></div>
+    <div class="field"><label>Late Payment Penalty (%/day)</label><input type="number" id="pl-penalitate" placeholder="0.1" step="0.1" min="0"></div>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(2)">← Back</button>
+      <button class="btn-next" onclick="goTo(4)">Continue →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: Generate -->
+  <div class="section" id="sec-4">
+    <div class="section-title">Generate Contract</div>
+    <div class="section-sub">Review your details and generate the agreement</div>
+
+    <div id="summary" style="background:var(--light);padding:1.2rem;font-size:0.8rem;line-height:2;color:var(--muted);"></div>
+
+    <button class="btn-generate" onclick="generate()">✦ Generate Service Agreement</button>
+
+    <div class="nav-row">
+      <button class="btn-back" onclick="goTo(3)">← Back</button>
+    </div>
+  </div>
+
+  <!-- CONTRACT OUTPUT -->
+  <div class="contract-output" id="contract-output">
+    <div class="contract-actions">
+      <button class="btn-print" onclick="window.print()">⬇ Print / Save as PDF</button>
+      <button class="btn-new" onclick="resetForm()">← New Contract</button>
+    </div>
+    <div class="contract-doc" id="contract-doc"></div>
+  </div>
+
+  <div class="calc-link">
+    Need to price your project first? →
+    <a href="https://artbyrox.github.io/freelancer-price-calculator" target="_blank">Freelancer Price Calculator</a>
+  </div>
+
+  <div class="ad-slot">Advertisement — Google AdSense</div>
+
+  <footer>FreelanceKit &nbsp;·&nbsp; free tools for freelancers &nbsp;·&nbsp; no signup required</footer>
+</div>
+
+<script>
+  let serviceType = 'it';
+
+  function setType(type, btn) {
+    serviceType = type;
+    document.getElementById('tip-serviciu').value = type;
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function goTo(step) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + step).classList.add('active');
+    document.getElementById('step-' + step).classList.add('active');
+    for (let i = 1; i < step; i++) document.getElementById('step-' + i).classList.add('done');
+    if (step === 4) buildSummary();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function g(id) { return document.getElementById(id).value || '___'; }
+
+  function buildSummary() {
+    const schedMap = {
+      'full-signing': 'Full payment at signing',
+      'deposit50': '50% deposit + 50% on delivery',
+      'deposit30': '30% deposit + 70% on delivery',
+      'delivery': 'Full payment on delivery',
+      'monthly': 'Monthly payments'
+    };
+    document.getElementById('summary').innerHTML = `
+      <strong>Provider:</strong> ${g('f-nume')} &nbsp;|&nbsp; <strong>Client:</strong> ${g('c-nume')}<br>
+      <strong>Project:</strong> ${g('p-titlu')} &nbsp;|&nbsp; <strong>Timeline:</strong> ${g('p-start')} → ${g('p-end')}<br>
+      <strong>Value:</strong> ${g('pl-valoare')} ${g('pl-moneda')} &nbsp;|&nbsp; <strong>Payment:</strong> ${schedMap[g('pl-mod')] || g('pl-mod')}
+    `;
+  }
+
+  function getPaymentClause(mod, val, cur) {
+    const half = (parseFloat(val) / 2).toFixed(0);
+    const dep30 = (parseFloat(val) * 0.3).toFixed(0);
+    const rest70 = (parseFloat(val) * 0.7).toFixed(0);
+    const map = {
+      'full-signing': `The total amount of ${val} ${cur} is due in full upon signing this agreement.`,
+      'deposit50': `A deposit of ${half} ${cur} (50%) is due upon signing, with the remaining ${half} ${cur} due upon final delivery and acceptance.`,
+      'deposit30': `A deposit of ${dep30} ${cur} (30%) is due upon signing, with the remaining ${rest70} ${cur} due upon final delivery and acceptance.`,
+      'delivery': `The total amount of ${val} ${cur} is due upon delivery and acceptance of the completed work.`,
+      'monthly': `The amount of ${val} ${cur} is payable monthly, according to a schedule agreed upon by both parties in writing.`
+    };
+    return map[mod] || `${val} ${cur}`;
+  }
+
+  function getServiceClause(type) {
+    if (type === 'it') return `The Provider agrees to develop, design, or implement the described services using technologies and practices consistent with industry standards. All intellectual property rights over the final deliverables transfer to the Client upon receipt of full payment.`;
+    return `The Provider agrees to perform the described services with professional diligence, meeting all requirements and specifications agreed upon with the Client.`;
+  }
+
+  function generate() {
+    const fNume = g('f-nume'), fCui = g('f-cui'), fAdresa = g('f-adresa'), fEmail = g('f-email');
+    const cNume = g('c-nume'), cCui = g('c-cui'), cAdresa = g('c-adresa'), cRep = g('c-rep');
+    const pTitlu = g('p-titlu'), pDesc = g('p-desc'), pStart = g('p-start'), pEnd = g('p-end'), pRev = g('p-revizuiri');
+    const plVal = g('pl-valoare'), plCur = g('pl-moneda'), plMod = g('pl-mod'), plTva = g('pl-tva'), plPayment = g('pl-iban'), plPen = g('pl-penalitate');
+    const today = new Date().toLocaleDateString('en-GB');
+    const type = serviceType;
+
+    const vatClause = plTva === 'yes' ? 'The price includes 20% VAT/Sales Tax.' : 'The price is exclusive of any applicable taxes, which shall be the responsibility of the relevant party.';
+    const payClause = getPaymentClause(plMod, plVal, plCur);
+
+    document.getElementById('contract-doc').innerHTML = `
+      <h2>FREELANCE SERVICE AGREEMENT</h2>
+      <div class="contract-sub">Ref. ___ / ${today}</div>
+
+      <h3>1. Parties</h3>
+      <p><strong>Service Provider:</strong> ${fNume}, Tax/Company ID: ${fCui}, address: ${fAdresa}, email: ${fEmail}, hereinafter referred to as <em>"Provider"</em>.</p>
+      <p><strong>Client:</strong> ${cNume}, Tax/Company ID: ${cCui}, address: ${cAdresa}, represented by ${cRep}, hereinafter referred to as <em>"Client"</em>.</p>
+
+      <h3>2. Scope of Work</h3>
+      <p>The Provider agrees to deliver the following services: <strong>${pTitlu}</strong>.</p>
+      <p>Description: ${pDesc}</p>
+      <p>${getServiceClause(type)}</p>
+
+      <h3>3. Timeline & Deliverables</h3>
+      <p>Work commences on <strong>${pStart}</strong> and is to be delivered by <strong>${pEnd}</strong>. This agreement includes <strong>${pRev}</strong> rounds of revisions. Additional revisions beyond this limit will be billed at the Provider's standard hourly rate.</p>
+
+      <h3>4. Compensation & Payment Terms</h3>
+      <p>The total fee for the services described herein is <strong>${plVal} ${plCur}</strong>. ${vatClause}</p>
+      <p>${payClause}</p>
+      <p>Payment shall be made to: <strong>${plPayment}</strong>.</p>
+      ${parseFloat(plPen) > 0 ? `<p>Invoices not paid by the due date will accrue a late fee of <strong>${plPen}% per day</strong> on the outstanding balance.</p>` : ''}
+
+      <h3>5. Provider Obligations</h3>
+      <p>The Provider agrees to: (a) perform all services in a professional and workmanlike manner; (b) meet agreed deadlines; (c) promptly notify the Client of any issues that may affect delivery; and (d) maintain the confidentiality of all Client materials.</p>
+
+      <h3>6. Client Obligations</h3>
+      <p>The Client agrees to: (a) provide all necessary materials, access credentials, and feedback in a timely manner; (b) make payments on the agreed schedule; and (c) designate a single point of contact for project communications.</p>
+
+      <h3>7. Intellectual Property</h3>
+      <p>Upon receipt of full payment, the Provider assigns to the Client all rights, title, and interest in the final deliverables. The Provider retains the right to display the work in their portfolio unless otherwise agreed in writing.</p>
+
+      <h3>8. Confidentiality</h3>
+      <p>Both parties agree to keep confidential all proprietary information disclosed during the term of this agreement and for a period of two (2) years following its termination.</p>
+
+      <h3>9. Termination</h3>
+      <p>Either party may terminate this agreement with 14 days' written notice. Upon termination, the Client shall pay for all work completed to date. Any deposit paid is non-refundable if the Client terminates without cause.</p>
+
+      <h3>10. Limitation of Liability</h3>
+      <p>The Provider's total liability under this agreement shall not exceed the total fees paid. Neither party shall be liable for indirect, incidental, or consequential damages.</p>
+
+      <h3>11. Force Majeure</h3>
+      <p>Neither party shall be liable for delays caused by circumstances beyond their reasonable control, provided written notice is given within 5 business days of the event.</p>
+
+      <h3>12. Governing Law & Disputes</h3>
+      <p>This agreement shall be governed by applicable law. Any dispute shall first be addressed through good-faith negotiation. Failing resolution, disputes shall be submitted to the competent courts at the Provider's place of business.</p>
+
+      <h3>13. Entire Agreement</h3>
+      <p>This document constitutes the entire agreement between the parties and supersedes all prior discussions. Any modifications must be made in writing and signed by both parties.</p>
+
+      <p style="margin-top:2rem;font-size:0.8rem;color:#888;">Signed in 2 (two) original copies, one for each party.</p>
+
+      <div class="sig-row">
+        <div class="sig-block">
+          <div class="sig-label">Service Provider</div>
+          <div class="sig-name">${fNume}</div>
+          <div style="margin-top:2rem;font-size:0.75rem;color:#aaa;">Signature / Date</div>
+        </div>
+        <div class="sig-block">
+          <div class="sig-label">Client</div>
+          <div class="sig-name">${cNume}</div>
+          <div style="margin-top:2rem;font-size:0.75rem;color:#aaa;">Signature / Date</div>
+        </div>
+      </div>
+    `;
+
+    document.querySelectorAll('.section, .steps').forEach(el => el.style.display = 'none');
+    document.getElementById('contract-output').classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('contract-output').classList.remove('visible');
+    document.querySelectorAll('.section, .steps').forEach(el => el.style.display = '');
+    goTo(1);
+  }
+
+  document.getElementById('p-start').value = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
