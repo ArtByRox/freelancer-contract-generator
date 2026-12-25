@@ -5,20 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Freelancer Contract Generator — FreelanceKit</title>
 <meta name="description" content="Free freelancer contract generator. Fill in a 4-step form and get a ready-to-sign professional service agreement instantly. No signup required.">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
+  /* ===== FreelanceKit — baza comună (identică în toate paginile) ===== */
   :root {
-    --bg: #f7f4ef;
-    --surface: #ffffff;
-    --border: #e0d9d0;
-    --accent: #1a1a2e;
-    --accent2: #c9a84c;
-    --text: #1a1a1a;
-    --muted: #6e6557;
-    --gold-text: #85650f;
-    --gold-title: #a5832c;
-    --error: #b3261e;
-    --light: #f0ece4;
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --soft: #F1F5F9;
+    --border: #E2E8F0;
+    --field-border: #7C8BA1;
+    --text: #0F172A;
+    --muted: #475569;
+    --placeholder: #64748B;
+    --navy: #1E3A5F;
+    --green: #047857;
+    --green-dark: #065F46;
+    --error: #B91C1C;
+    --radius: 12px;
+    --radius-s: 8px;
+    --font-title: 'Lexend', system-ui, sans-serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -26,346 +32,302 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: 'Jost', sans-serif;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.5;
     min-height: 100vh;
-    padding: 2rem 1rem 4rem;
+    padding: 2rem 1rem 3rem;
+    -webkit-text-size-adjust: 100%;
   }
 
-  .container {
-    max-width: 780px;
-    margin: 0 auto;
-    animation: fadeIn 0.7s ease both;
+  .container { max-width: 720px; margin: 0 auto; }
+
+  header { margin-bottom: 2rem; }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  header {
-    text-align: center;
-    padding: 3rem 0 2.5rem;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 2.5rem;
-  }
-
-  .badge {
-    display: inline-block;
-    font-size: 0.75rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--gold-text);
-    margin-bottom: 1rem;
-  }
+  .brand-name { font-family: var(--font-title); font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+  .brand-link { color: var(--navy); font-size: 0.95rem; font-weight: 600; padding: 0.7rem 0; }
 
   h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-family: var(--font-title);
+    font-size: clamp(1.9rem, 6vw, 2.8rem);
     font-weight: 700;
-    color: var(--accent);
     line-height: 1.1;
+    letter-spacing: -0.015em;
   }
 
-  h1 em { color: var(--gold-title); font-style: italic; }
+  h1 span, h1 em { color: var(--green); font-style: normal; }
 
-  .subtitle {
-    margin-top: 0.8rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-    font-weight: 300;
-    letter-spacing: 0.03em;
-  }
+  .subtitle { margin-top: 0.7rem; color: var(--muted); }
 
-  .steps {
-    display: flex;
-    margin-bottom: 2rem;
-    border: 1px solid var(--border);
-    background: var(--surface);
-  }
-
-  .step {
-    flex: 1;
-    padding: 1rem;
-    text-align: center;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--muted);
-    border-right: 1px solid var(--border);
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .step:last-child { border-right: none; }
-  .step.active { background: var(--accent); color: white; }
-  .step.done { color: var(--gold-text); }
-  .step .num { display: block; font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.2rem; color: inherit; }
-
-  .section {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 2rem;
-    margin-bottom: 1rem;
-    display: none;
-    animation: fadeIn 0.4s ease both;
-  }
-
-  .section.active { display: block; }
-
-  .section-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--accent); margin-bottom: 0.3rem; }
-  .section-sub { font-size: 0.75rem; color: var(--muted); margin-bottom: 1.8rem; letter-spacing: 0.02em; }
-
-  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-  .field { margin-bottom: 1.2rem; }
-  .field:last-child { margin-bottom: 0; }
-
-  label {
+  label, .label {
     display: block;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
   }
 
   input, select, textarea {
     width: 100%;
-    background: var(--bg);
-    border: 1px solid var(--border);
+    min-height: 44px;
+    background: var(--surface);
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-s);
     color: var(--text);
-    font-family: 'Jost', sans-serif;
-    font-size: 0.9rem;
-    padding: 0.7rem 0.9rem;
-    outline: none;
-    transition: border-color 0.2s;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    padding: 0.6rem 0.8rem;
   }
 
-  input:focus, select:focus, textarea:focus { border-color: var(--accent2); }
-  textarea { resize: vertical; min-height: 80px; }
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
 
-  ::placeholder { color: var(--muted); opacity: 1; }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; }
 
+  textarea { resize: vertical; min-height: 88px; }
+  select { cursor: pointer; }
+  ::placeholder { color: var(--placeholder); opacity: 1; }
+
+  button {
+    font-family: var(--font-body);
+    min-height: 44px;
+    border-radius: var(--radius-s);
+    cursor: pointer;
+  }
+
+  :focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+
+  [aria-invalid="true"] { border-color: var(--error); }
+
+  .field { margin-bottom: 1.2rem; }
+  .field-error { color: var(--error); font-size: 0.9rem; margin-top: 0.4rem; }
   .req { color: var(--error); }
 
-  .field-error {
-    color: var(--error);
-    font-size: 0.8rem;
-    margin-top: 0.4rem;
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+
+  .contract-link, .calc-link {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.95rem;
+    color: var(--muted);
   }
 
-  [aria-invalid="true"], [aria-invalid="true"]:focus { border-color: var(--error); }
+  .contract-link a, .calc-link a { color: var(--navy); font-weight: 600; }
 
-  .field-narrow { max-width: calc(50% - 0.5rem); }
-  select { cursor: pointer; }
+  footer {
+    text-align: center;
+    margin-top: 2.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
 
-  .type-toggle {
+  @media (max-width: 560px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    button, input, select, textarea { transition: border-color 0.15s, background-color 0.15s; }
+  }
+  /* ===== sfârșitul bazei comune ===== */
+
+  /* ===== Generator de contracte ===== */
+  .steps {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    background: var(--surface);
     border: 1px solid var(--border);
-    overflow: hidden;
+    border-radius: var(--radius);
+    padding: 4px;
+    margin-bottom: 1rem;
   }
 
-  .type-btn {
-    padding: 0.8rem;
+  .step {
+    padding: 0.5rem 0.2rem;
+    border-radius: var(--radius-s);
     text-align: center;
     font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-    background: var(--bg);
+    font-weight: 600;
+    line-height: 1.3;
     color: var(--muted);
-    border: none;
-    font-family: 'Jost', sans-serif;
-    transition: all 0.2s;
-    border-right: 1px solid var(--border);
+    overflow-wrap: anywhere;
   }
 
-  .type-btn:last-child { border-right: none; }
-  .type-btn.active { background: var(--accent); color: white; }
+  .step .num { display: block; font-family: var(--font-title); font-size: 1.05rem; }
+  .step.done { color: var(--green); }
+  .step.active { background: var(--navy); color: #fff; }
 
-  .nav-row { display: flex; gap: 1rem; margin-top: 1.5rem; }
-
-  .btn-back {
-    flex: 0 0 auto;
-    background: transparent;
+  .section {
+    display: none;
+    background: var(--surface);
     border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'Jost', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.8rem 1.5rem;
-    cursor: pointer;
-    transition: all 0.2s;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
   }
 
-  .btn-back:hover { border-color: var(--accent); color: var(--accent); }
+  .section.active { display: block; }
 
-  .btn-next {
-    flex: 1;
-    background: var(--accent);
-    border: none;
-    color: white;
-    font-family: 'Jost', sans-serif;
+  .section-title { font-family: var(--font-title); font-size: 1.25rem; font-weight: 600; }
+  .section-sub { color: var(--muted); margin: 0.2rem 0 1.4rem; }
+
+  .group-label {
+    font-family: var(--font-title);
     font-size: 0.8rem;
     font-weight: 600;
-    letter-spacing: 0.15em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    padding: 0.9rem;
-    cursor: pointer;
-    transition: all 0.2s;
+    color: var(--navy);
+    border-top: 1px solid var(--border);
+    padding-top: 1.1rem;
+    margin-bottom: 0.9rem;
   }
 
-  .btn-next:hover { background: #2d2d4e; }
+  .type-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 
-  .btn-generate {
-    width: 100%;
-    background: var(--accent2);
+  .type-btn {
+    background: var(--surface);
+    border: 1px solid var(--field-border);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.5rem;
+  }
+
+  .type-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+  .field-narrow { max-width: calc(50% - 0.5rem); }
+
+  .nav-row { display: flex; gap: 0.8rem; margin-top: 0.3rem; }
+
+  .btn-next, .btn-generate, .btn-print {
+    flex: 1;
+    min-height: 52px;
+    background: var(--green);
     border: none;
-    color: var(--accent);
-    font-family: 'Playfair Display', serif;
+    color: #fff;
+    font-family: var(--font-title);
     font-size: 1rem;
     font-weight: 600;
-    padding: 1.1rem;
-    cursor: pointer;
-    transition: all 0.2s;
-    margin-top: 1.5rem;
-    letter-spacing: 0.05em;
+    padding: 0.8rem 1rem;
   }
 
-  .btn-generate:hover { background: #b8963e; transform: translateY(-1px); }
+  .btn-next:hover, .btn-generate:hover, .btn-print:hover { background: var(--green-dark); }
+  .btn-generate { width: 100%; margin: 1.2rem 0 0.9rem; }
 
-  .contract-output { display: none; animation: fadeIn 0.5s ease both; }
-  .contract-output.visible { display: block; }
-
-  .contract-actions { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
-
-  .btn-print {
-    flex: 1;
-    background: var(--accent);
-    color: white;
-    border: none;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.9rem;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
-  .btn-print:hover { background: #2d2d4e; }
-
-  .btn-new {
+  .btn-back, .btn-new {
     flex: 0 0 auto;
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'Jost', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: 0.8rem 1.5rem;
-    cursor: pointer;
-    transition: all 0.2s;
+    min-height: 52px;
+    background: var(--surface);
+    border: 1px solid var(--field-border);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.8rem 1.2rem;
   }
 
-  .btn-new:hover { border-color: var(--accent); color: var(--accent); }
+  .btn-back:hover, .btn-new:hover { background: var(--soft); }
+
+  .summary {
+    background: var(--soft);
+    border-radius: var(--radius-s);
+    padding: 1rem 1.2rem;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+  }
+
+  .contract-output { display: none; }
+  .contract-output.visible { display: block; }
+  .contract-actions { display: flex; gap: 0.8rem; margin-bottom: 1rem; }
 
   .contract-doc {
-    background: white;
+    background: #fff;
     border: 1px solid var(--border);
-    padding: 3rem;
-    font-family: 'Jost', sans-serif;
-    font-size: 0.88rem;
-    line-height: 1.8;
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    line-height: 1.7;
     color: #111;
+    overflow-wrap: anywhere;
   }
 
   .contract-doc h2 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-title);
+    font-size: 1.3rem;
+    font-weight: 700;
     text-align: center;
-    font-size: 1.4rem;
     margin-bottom: 0.3rem;
-    color: var(--accent);
   }
 
   .contract-doc .contract-sub {
     text-align: center;
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     color: var(--muted);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    margin-bottom: 2rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 2px solid var(--accent2);
+    margin-bottom: 1.8rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 2px solid var(--navy);
   }
 
   .contract-doc h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: var(--font-title);
     font-size: 0.95rem;
-    color: var(--accent);
-    margin: 1.8rem 0 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--navy);
+    margin: 1.6rem 0 0.5rem;
   }
 
-  .contract-doc p { margin-bottom: 0.8rem; }
+  .contract-doc p { margin-bottom: 0.7rem; }
+  .contract-doc .divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
 
-  .sig-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    margin-top: 3rem;
-  }
-
+  .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
   .sig-block { border-top: 1px solid #111; padding-top: 0.5rem; }
-  .sig-block .sig-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .sig-block .sig-label { font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
   .sig-block .sig-name { font-weight: 600; margin-top: 0.3rem; }
+  .sig-hint { margin-top: 2rem; font-size: 0.8rem; color: var(--muted); }
 
-
-  .calc-link {
-    text-align: center;
-    margin-top: 1rem;
+  .lang-tag {
+    display: inline-block;
     font-size: 0.75rem;
-    color: var(--muted);
-  }
-
-  .calc-link a { color: var(--gold-text); text-decoration: none; }
-  .calc-link a:hover { text-decoration: underline; }
-
-  footer {
-    text-align: center;
-    margin-top: 3rem;
-    font-size: 0.75rem;
-    color: var(--muted);
-    letter-spacing: 0.05em;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 999px;
+    padding: 0.2rem 0.7rem;
+    margin-bottom: 1rem;
   }
 
   @media (max-width: 560px) {
+    .section { padding: 1.2rem; }
     .field-narrow { max-width: none; }
-    .grid-2 { grid-template-columns: 1fr; }
-    .contract-doc { padding: 1.5rem; }
+    .contract-doc { padding: 1.3rem; }
     .sig-row { grid-template-columns: 1fr; gap: 2rem; }
-    .steps { flex-direction: column; }
-    .step { border-right: none; border-bottom: 1px solid var(--border); }
-    .step:last-child { border-bottom: none; }
   }
 
   @media print {
-    body { background: white; padding: 0; }
-    .steps, header, .section, .contract-actions, footer, .calc-link { display: none !important; }
+    body { background: #fff; padding: 0; }
+    header, .steps, .section, .contract-actions, .calc-link, footer { display: none !important; }
     .contract-output { display: block !important; }
-    .contract-doc { border: none; padding: 1rem; }
+    .contract-doc { border: none; border-radius: 0; padding: 1rem; }
   }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <div class="badge">✦ free tool · FreelanceKit</div>
+    <div class="brand">
+      <span class="brand-name">FreelanceKit</span>
+      <a class="brand-link" href="https://artbyrox.github.io/freelancer-price-calculator/">Price calculator</a>
+    </div>
     <h1>Freelancer<br><em>Contract Generator</em></h1>
     <p class="subtitle">Fill in 4 steps · Get a ready-to-sign service agreement · No signup</p>
   </header>
@@ -383,32 +345,32 @@
     <div class="section-sub">Your details and your client's details. Fields marked * are required.</div>
 
     <div class="field">
-      <label>Service Type</label>
-      <div class="type-toggle">
-        <button class="type-btn active" onclick="setType('it', this)">IT / Web / Design</button>
-        <button class="type-btn" onclick="setType('general', this)">General Services</button>
+      <span class="label" id="tip-label">Service Type</span>
+      <div class="type-toggle" role="group" aria-labelledby="tip-label">
+        <button class="type-btn active" aria-pressed="true" onclick="setType('it', this)">IT / Web / Design</button>
+        <button class="type-btn" aria-pressed="false" onclick="setType('general', this)">General Services</button>
       </div>
       <input type="hidden" id="tip-serviciu" value="it">
     </div>
 
-    <p style="font-size:0.75rem;color:var(--muted);margin-bottom:1rem;letter-spacing:0.05em;">— SERVICE PROVIDER —</p>
+    <p class="group-label">Service Provider</p>
     <div class="grid-2">
       <div class="field"><label for="f-nume">Full Name<span class="req" aria-hidden="true"> *</span></label><input type="text" id="f-nume" aria-required="true" placeholder="Jane Smith"></div>
-      <div class="field"><label>Tax ID / Company No.</label><input type="text" id="f-cui" placeholder="123-45-6789"></div>
+      <div class="field"><label for="f-cui">Tax ID / Company No.</label><input type="text" id="f-cui" placeholder="123-45-6789"></div>
     </div>
     <div class="grid-2">
-      <div class="field"><label>Address</label><input type="text" id="f-adresa" placeholder="123 Main St, New York, NY"></div>
-      <div class="field"><label>Email</label><input type="email" id="f-email" placeholder="jane@email.com"></div>
+      <div class="field"><label for="f-adresa">Address</label><input type="text" id="f-adresa" placeholder="123 Main St, New York, NY"></div>
+      <div class="field"><label for="f-email">Email</label><input type="email" id="f-email" placeholder="jane@email.com"></div>
     </div>
 
-    <p style="font-size:0.75rem;color:var(--muted);margin:1.2rem 0 1rem;letter-spacing:0.05em;">— CLIENT —</p>
+    <p class="group-label">Client</p>
     <div class="grid-2">
       <div class="field"><label for="c-nume">Name / Company<span class="req" aria-hidden="true"> *</span></label><input type="text" id="c-nume" aria-required="true" placeholder="Acme Corp"></div>
-      <div class="field"><label>Tax ID / Company No.</label><input type="text" id="c-cui" placeholder="98-7654321"></div>
+      <div class="field"><label for="c-cui">Tax ID / Company No.</label><input type="text" id="c-cui" placeholder="98-7654321"></div>
     </div>
     <div class="grid-2">
-      <div class="field"><label>Address</label><input type="text" id="c-adresa" placeholder="456 Business Ave, Chicago, IL"></div>
-      <div class="field"><label>Legal Representative</label><input type="text" id="c-rep" placeholder="John Doe"></div>
+      <div class="field"><label for="c-adresa">Address</label><input type="text" id="c-adresa" placeholder="456 Business Ave, Chicago, IL"></div>
+      <div class="field"><label for="c-rep">Legal Representative</label><input type="text" id="c-rep" placeholder="John Doe"></div>
     </div>
 
     <div class="nav-row">
@@ -422,12 +384,12 @@
     <div class="section-sub">What services will you deliver</div>
 
     <div class="field"><label for="p-titlu">Project Title<span class="req" aria-hidden="true"> *</span></label><input type="text" id="p-titlu" aria-required="true" placeholder="Website Development / Logo Design / Consulting..."></div>
-    <div class="field"><label>Scope of Work</label><textarea id="p-desc" placeholder="Briefly describe the services to be performed..."></textarea></div>
+    <div class="field"><label for="p-desc">Scope of Work</label><textarea id="p-desc" placeholder="Briefly describe the services to be performed..."></textarea></div>
     <div class="grid-2">
-      <div class="field"><label>Start Date</label><input type="date" id="p-start"></div>
-      <div class="field"><label>Delivery Date</label><input type="date" id="p-end"></div>
+      <div class="field"><label for="p-start">Start Date</label><input type="date" id="p-start"></div>
+      <div class="field"><label for="p-end">Delivery Date</label><input type="date" id="p-end"></div>
     </div>
-    <div class="field"><label>Revisions Included</label><input type="number" id="p-revizuiri" placeholder="2" min="0"></div>
+    <div class="field"><label for="p-revizuiri">Revisions Included</label><input type="number" id="p-revizuiri" placeholder="2" min="0"></div>
 
     <div class="nav-row">
       <button class="btn-back" onclick="goTo(1)">← Back</button>
@@ -443,7 +405,7 @@
     <div class="grid-2">
       <div class="field"><label for="pl-valoare">Total Value<span class="req" aria-hidden="true"> *</span></label><input type="number" id="pl-valoare" aria-required="true" placeholder="2500" min="0"></div>
       <div class="field">
-        <label>Currency</label>
+        <label for="pl-moneda">Currency</label>
         <select id="pl-moneda">
           <option value="USD">USD</option>
           <option value="EUR">EUR</option>
@@ -455,7 +417,7 @@
     </div>
     <div class="grid-2">
       <div class="field">
-        <label>Payment Schedule</label>
+        <label for="pl-mod">Payment Schedule</label>
         <select id="pl-mod">
           <option value="full-signing">Full payment at signing</option>
           <option value="deposit50">50% deposit + 50% on delivery</option>
@@ -465,7 +427,7 @@
         </select>
       </div>
       <div class="field">
-        <label>VAT / Sales Tax</label>
+        <label for="pl-tva">VAT / Sales Tax</label>
         <select id="pl-tva">
           <option value="no">Not applicable</option>
           <option value="yes">Included</option>
@@ -476,8 +438,8 @@
       <label for="pl-tva-rate">VAT / Sales Tax rate (%)</label>
       <input type="number" id="pl-tva-rate" value="20" min="0" max="100" step="0.01" inputmode="decimal">
     </div>
-    <div class="field"><label>Provider Bank / Payment Details</label><input type="text" id="pl-iban" placeholder="Bank account, PayPal, Wise, etc."></div>
-    <div class="field"><label>Late Payment Penalty (%/day)</label><input type="number" id="pl-penalitate" placeholder="0.1" step="0.1" min="0"></div>
+    <div class="field"><label for="pl-iban">Provider Bank / Payment Details</label><input type="text" id="pl-iban" placeholder="Bank account, PayPal, Wise, etc."></div>
+    <div class="field"><label for="pl-penalitate">Late Payment Penalty (%/day)</label><input type="number" id="pl-penalitate" placeholder="0.1" step="0.1" min="0"></div>
 
     <div class="nav-row">
       <button class="btn-back" onclick="goTo(2)">← Back</button>
@@ -490,9 +452,9 @@
     <div class="section-title">Generate Contract</div>
     <div class="section-sub">Review your details and generate the agreement</div>
 
-    <div id="summary" style="background:var(--light);padding:1.2rem;font-size:0.8rem;line-height:2;color:var(--muted);"></div>
+    <div id="summary" class="summary"></div>
 
-    <button class="btn-generate" onclick="generate()">✦ Generate Service Agreement</button>
+    <button class="btn-generate" onclick="generate()">Generate Service Agreement</button>
 
     <div class="nav-row">
       <button class="btn-back" onclick="goTo(3)">← Back</button>
@@ -502,15 +464,15 @@
   <!-- CONTRACT OUTPUT -->
   <div class="contract-output" id="contract-output">
     <div class="contract-actions">
-      <button class="btn-print" onclick="window.print()">⬇ Print / Save as PDF</button>
+      <button class="btn-print" onclick="window.print()">Print / Save as PDF</button>
       <button class="btn-new" onclick="resetForm()">← New Contract</button>
     </div>
     <div class="contract-doc" id="contract-doc"></div>
   </div>
 
   <div class="calc-link">
-    Need to price your project first? →
-    <a href="https://artbyrox.github.io/freelancer-price-calculator" target="_blank">Freelancer Price Calculator</a>
+    Need to price your project first?
+    <a href="https://artbyrox.github.io/freelancer-price-calculator/">Freelancer Price Calculator</a>
   </div>
 
 
@@ -523,8 +485,9 @@
   function setType(type, btn) {
     serviceType = type;
     document.getElementById('tip-serviciu').value = type;
-    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.type-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
     btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
   }
 
   const LOCALE = 'en-US';
@@ -762,12 +725,12 @@
         <div class="sig-block">
           <div class="sig-label">Service Provider</div>
           <div class="sig-name">${fNume}</div>
-          <div style="margin-top:2rem;font-size:0.75rem;color:var(--muted);">Signature / Date</div>
+          <div class="sig-hint">Signature / Date</div>
         </div>
         <div class="sig-block">
           <div class="sig-label">Client</div>
           <div class="sig-name">${cNume}</div>
-          <div style="margin-top:2rem;font-size:0.75rem;color:var(--muted);">Signature / Date</div>
+          <div class="sig-hint">Signature / Date</div>
         </div>
       </div>
     `;

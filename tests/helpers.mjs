@@ -78,3 +78,43 @@ export function unreadable(page) {
     return found;
   });
 }
+
+export const SMALL = { viewport: { width: 320, height: 640 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true };
+
+// Cu cât iese pagina din lățimea ecranului (0 = încape).
+export function overflow(page) {
+  return page.evaluate(() => Math.max(0, document.documentElement.scrollWidth - window.innerWidth));
+}
+
+// Butoane, câmpuri, liste și comutatoare vizibile, mai scunde de 44 px.
+export function smallTargets(page) {
+  return page.evaluate(() => [...document.querySelectorAll('button, input:not([type=hidden]):not([type=checkbox]), select, textarea, label.toggle')]
+    .map((el) => [el, el.getBoundingClientRect()])
+    .filter(([, box]) => box.width > 0 && box.height > 0 && box.height < 44)
+    .map(([el, box]) => ({ what: el.id || el.className || el.textContent.trim().slice(0, 20), height: Math.round(box.height) })));
+}
+
+// Câmpuri fără nume pentru cititoarele de ecran (nici etichetă legată, nici aria-label).
+export function unnamed(page) {
+  return page.evaluate(() => [...document.querySelectorAll('input:not([type=hidden]), select, textarea')]
+    .filter((el) => !(el.labels && [...el.labels].some((l) => l.textContent.trim())) && !el.getAttribute('aria-label') && !el.getAttribute('aria-labelledby'))
+    .map((el) => el.id || el.name || el.outerHTML.slice(0, 40)));
+}
+
+// Etichete vizibile care stau la mai puțin de 12 px sub câmpul de deasupra lor.
+export function tightLabels(page) {
+  return page.evaluate(() => {
+    const shown = (el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.height > 0 ? b : null; };
+    const controls = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]), select, textarea')].map(shown).filter(Boolean);
+    const found = [];
+    for (const label of document.querySelectorAll('label:not(.toggle)')) {
+      const box = shown(label);
+      if (!box || !label.textContent.trim()) continue;
+      const above = controls.filter((c) => c.bottom <= box.top + 1 && c.left < box.right && c.right > box.left);
+      if (!above.length) continue;
+      const gap = box.top - Math.max(...above.map((c) => c.bottom));
+      if (gap < 12) found.push({ label: label.textContent.trim().slice(0, 30), gap: Math.round(gap) });
+    }
+    return found;
+  });
+}
